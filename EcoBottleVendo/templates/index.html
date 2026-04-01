@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container-fluid mb-3">
+        <div class="card mt-3 mb-3">
+            <img src="../static/images/pexels-robertkso-36006043.jpg" class="img-fluid rounded" alt="school-campus-image">
+        </div>
+        <div class="card bg-success rounded mb-3">
+            <div class="text-white text-center fw-bolder fs-1">ECO-BOTTLE WiFi MACHINE</div>
+        </div>
+        
+        <div class="card p-3 mb-3">
+            <div class="row mb-3">
+                <div id="status" class="text-danger fs-3 text-center fw-bold"><i class="bi bi-wifi-off"></i> DISCONNECTED</div>
+            </div>
+            <div class="row mb-3">
+                <p class="text-primary text-center" id="device-info">
+                    <span id="device-ip">IP: 127.0.0.1</span> | <span id="device-mac">MAC: EA:08:1F:E6:7D:2C</span>
+                </p>
+                <p class="text-center text-muted">Bottle Inserted: 0</p>
+            </div>
+            <div class="row">
+                <p class="text-center mb-0">REMAINING TIME</p>
+                <h1 id="wifi-timer" class="text-center fs-1 fw-bolder text-primary">00<span class="fs-6">HR</span>:00<span class="fs-6">M</span>:00<span class="fs-6">S</span></h1>
+            </div>
+        </div>
+        
+        <button class="btn btn-success w-100 mb-2" data-bs-toggle="modal" data-bs-target="#insert_bottle">Insert Bottle</button>
+        <button id="btn-pause" class="btn btn-danger w-100 mb-2" disabled>Pause</button>
+        <button class="btn btn-primary w-100 mb-2" data-bs-toggle="modal" data-bs-target="#wifi_rates">WiFi Rates</button>
+    </div>
+    <footer>
+        <p class="text-center text-muted fs-6">Recycle Plastic | Get Free WiFi</p>
+    </footer>
+    
+    <!-- MODAL -->
+    <div class="modal fade" id="insert_bottle" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="insertBottleLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header text-white rounded-top-4" style="background:#1a7a4a;">
+                    <h1 class="modal-title fs-5 fw-bold" id="insertBottleLabel">INSERT BOTTLE</h1>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <p class="fw-bold text-primary mb-2" style="font-size: 2.5rem; line-height: 1.2;">INSERT BOTTLE NOW!</p>
+                    
+                    <div id="insert-bottle-counter" class="fw-bold fs-2 text-primary mb-3">
+                        60<span class="fs-6 text-muted ms-1">sec left</span>
+                    </div>
+
+                    <div class="w-100 bg-light rounded-5 overflow-hidden" style="height: 12px; border: 1px solid #dee2e6;">
+                        <div id="timer-progress" class="bg-primary h-100 transition-all" style="width: 100%; transition: width 1s linear;"></div>
+                    </div>
+                    
+                    <p class="text-muted mt-3 small">Please place the bottle in the slot carefully.</p>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" id="btn-done-inserting" class="btn btn-success flex-grow-1 fw-bold">DONE</button>
+                    <button type="button" class="btn btn-secondary w-100 rounded-3" data-bs-dismiss="modal">Cancel Transaction</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- WiFi Rates Modal -->
+    <div class="modal fade" id="wifi_rates" tabindex="-1" aria-labelledby="ratesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0">
+                
+                <div class="modal-header text-white rounded-top-4" style="background:#1a7a4a;">
+                    <h5 class="modal-title fw-bold" id="ratesModalLabel">WiFi Rates &amp; Packages</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body p-3">
+                    <div class="row g-2 mb-3">
+                        
+                        <!-- Quick Browse -->
+                        <div class="col-6">
+                            <div class="card h-100 border rounded-3 p-2">
+                                <div class="fw-bold small mb-1">Quick Browse</div>
+                                <div class="text-muted mb-1" style="font-size:11px;">5 bottles</div>
+                                <div class="fw-bold fs-4 lh-1">30</div>
+                                <div class="text-muted mb-2" style="font-size:11px;">minutes</div>
+                                <div class="bg-light rounded-2 px-2 py-1 mb-2" style="font-size:11px;"><strong>3 Mbps</strong></div>
+                                <ul class="list-unstyled mb-0" style="font-size:11px;color:#555;">
+                                    <li>&#10003; Social media</li>
+                                    <li>&#10003; Messaging</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Standard (featured) -->
+                        <div class="col-6">
+                            <div class="card h-100 rounded-3 p-2" style="border:2px solid #2980b9;">
+                                <span class="badge mb-1 rounded-2" style="background:#eaf4fb;color:#1a5f8a;font-size:10px;align-self:flex-start;">MOST POPULAR</span>
+                                <div class="fw-bold small mb-1">Standard</div>
+                                <div class="text-muted mb-1" style="font-size:11px;">10 bottles</div>
+                                <div class="fw-bold fs-4 lh-1">1</div>
+                                <div class="text-muted mb-2" style="font-size:11px;">hour</div>
+                                <div class="bg-light rounded-2 px-2 py-1 mb-2" style="font-size:11px;"><strong>10 Mbps</strong></div>
+                                <ul class="list-unstyled mb-0" style="font-size:11px;color:#555;">
+                                    <li>&#10003; Video calls</li>
+                                    <li>&#10003; YouTube SD</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Premium -->
+                        <div class="col-6">
+                            <div class="card h-100 border rounded-3 p-2">
+                                <div class="fw-bold small mb-1">Premium</div>
+                                <div class="text-muted mb-1" style="font-size:11px;">20 bottles</div>
+                                <div class="fw-bold fs-4 lh-1">3</div>
+                                <div class="text-muted mb-2" style="font-size:11px;">hours</div>
+                                <div class="bg-light rounded-2 px-2 py-1 mb-2" style="font-size:11px;"><strong>25 Mbps</strong></div>
+                                <ul class="list-unstyled mb-0" style="font-size:11px;color:#555;">
+                                    <li>&#10003; YouTube HD</li>
+                                    <li>&#10003; Downloads</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- All-Day -->
+                        <div class="col-6">
+                            <div class="card h-100 border rounded-3 p-2">
+                                <div class="fw-bold small mb-1">All-Day</div>
+                                <div class="text-muted mb-1" style="font-size:11px;">50 bottles</div>
+                                <div class="fw-bold fs-4 lh-1">24</div>
+                                <div class="text-muted mb-2" style="font-size:11px;">hours</div>
+                                <div class="bg-light rounded-2 px-2 py-1 mb-2" style="font-size:11px;"><strong>50 Mbps</strong></div>
+                                <ul class="list-unstyled mb-0" style="font-size:11px;color:#555;">
+                                    <li>&#10003; Netflix / streaming</li>
+                                    <li>&#10003; Up to 3 devices</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Eco note -->
+                    <div class="rounded-3 p-3 d-flex gap-2" style="background:#e8f5e9;border:1px solid #c8e6c9;font-size:12px;color:#2e6b3e;">
+                        &#127807;
+                        <span>Every bottle inserted counts. Bottles are collected, cleaned, and recycled — keeping plastic out of oceans and landfills.</span>
+                    </div>
+                </div>
+                
+                <div class="modal-footer border-0 pt-0 px-3 pb-3">
+                    <button type="button" class="btn w-100 text-white fw-bold" style="background:#2980b9;" data-bs-dismiss="modal">Close</button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
